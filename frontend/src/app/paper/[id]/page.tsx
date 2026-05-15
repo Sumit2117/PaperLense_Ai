@@ -4,7 +4,7 @@ import { useEffect, useState, useCallback } from 'react'
 import { useParams, useRouter } from 'next/navigation'
 import dynamic from 'next/dynamic'
 import {
-  ArrowLeft, Sparkles, BookOpen, Lightbulb, Brain, Calculator,
+  ArrowLeft, Search, BookOpen, Lightbulb, Brain, Calculator,
   GitBranch, Layers, FlaskConical, Rocket, ChevronDown, ChevronUp,
   ExternalLink, Copy, Check, Tag, AlertCircle, Loader2,
 } from 'lucide-react'
@@ -132,11 +132,10 @@ export default function PaperPage() {
             </div>
 
             <div className="flex items-center gap-1.5 shrink-0">
-              <div className="w-7 h-7 rounded-lg flex items-center justify-center"
-                style={{ background: 'linear-gradient(135deg,#6366f1,#8b5cf6)' }}>
-                <Sparkles className="w-3.5 h-3.5 text-white" />
+              <div className="w-7 h-7 rounded-lg flex items-center justify-center bg-[var(--accent-primary)]">
+                <BookOpen className="w-3.5 h-3.5 text-white" />
               </div>
-              <span className="hidden sm:block text-sm font-bold gradient-text">PaperLens AI</span>
+              <span className="hidden sm:block text-sm font-bold text-[var(--text-primary)]">PaperLens</span>
             </div>
           </div>
 
@@ -227,7 +226,7 @@ export default function PaperPage() {
                   { label: 'Cards', value: a.learning_cards.length },
                 ].map(({ label, value }) => (
                   <div key={label} className="text-center px-2">
-                    <p className="text-2xl font-black gradient-text">{value}</p>
+                    <p className="text-2xl font-black text-[var(--accent-primary)]">{value}</p>
                     <p className="text-xs mt-0.5" style={{ color: 'var(--text-muted)' }}>{label}</p>
                   </div>
                 ))}

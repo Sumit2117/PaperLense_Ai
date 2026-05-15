@@ -3,8 +3,8 @@
 import { useState, useRef } from 'react'
 import { useRouter } from 'next/navigation'
 import {
-  FileText, Link2, AlignLeft, Sparkles, Upload, ArrowRight,
-  Brain, Zap, GitBranch, ChevronRight, Atom, Eye,
+  FileText, Link2, AlignLeft, BookOpen, Upload, ArrowRight,
+  Brain, Search, GitBranch, ChevronRight, Atom, Eye,
   Menu, X, CheckCircle, BarChart2, Shield,
 } from 'lucide-react'
 
@@ -13,8 +13,8 @@ type Tab = 'text' | 'pdf' | 'url'
 const features = [
   {
     icon: Brain,
-    label: 'AI-Powered Summaries',
-    desc: 'Gemini 1.5 Flash distills any paper into clear problem & method summaries.',
+    label: 'Knowledge Summaries',
+    desc: 'Distills complex papers into clear problem statements and methodological summaries.',
     accent: 'rgba(99,102,241,0.15)',
     iconColor: '#818cf8',
   },
@@ -116,11 +116,10 @@ export default function HomePage() {
           <nav className="flex items-center justify-between h-16">
             {/* Logo */}
             <a href="/" className="flex items-center gap-2.5 shrink-0">
-              <div className="w-8 h-8 rounded-lg flex items-center justify-center"
-                style={{ background: 'linear-gradient(135deg,#6366f1,#8b5cf6)', boxShadow: '0 0 16px rgba(99,102,241,0.4)' }}>
-                <Sparkles className="w-4 h-4 text-white" />
+              <div className="w-8 h-8 rounded-lg flex items-center justify-center bg-[var(--accent-primary)]">
+                <BookOpen className="w-4 h-4 text-white" />
               </div>
-              <span className="text-base font-bold gradient-text">PaperLens AI</span>
+              <span className="text-base font-bold text-[var(--text-primary)]">PaperLens</span>
             </a>
 
             {/* Desktop nav */}
@@ -182,8 +181,8 @@ export default function HomePage() {
           {/* Badge */}
           <div className="flex justify-center mb-8 animate-fade-up">
             <span className="badge badge-indigo">
-              <Sparkles className="w-3 h-3" />
-              Powered by Google Gemini 1.5 Flash
+              <Search className="w-3 h-3" />
+              Open Source Research Tool
             </span>
           </div>
 
@@ -192,12 +191,12 @@ export default function HomePage() {
             <h1 className="font-black tracking-tight leading-[1.1] mb-5"
               style={{ fontSize: 'clamp(2.25rem, 6vw, 4.5rem)' }}>
               Research Papers,{' '}
-              <span className="gradient-text">Unlocked</span>
+              <span className="text-[var(--accent-primary)]">Simplified</span>
             </h1>
             <p className="max-w-xl mx-auto leading-relaxed"
               style={{ fontSize: 'clamp(1rem, 2vw, 1.1875rem)', color: 'var(--text-secondary)' }}>
-              Paste any research paper, upload a PDF, or drop an arXiv link.
-              PaperLens AI transforms it into a visual, beginner-friendly explanation in seconds.
+              Paste text, upload a PDF, or drop an arXiv link.
+              PaperLens transforms complex research into clear, structured insights in seconds.
             </p>
           </div>
 
@@ -347,11 +346,11 @@ export default function HomePage() {
                   {loading ? (
                     <>
                       <span className="w-4 h-4 rounded-full border-2 border-white/30 border-t-white animate-spin" />
-                      Submitting…
+                      Processing…
                     </>
                   ) : (
                     <>
-                      <Zap className="w-4 h-4" />
+                      <Search className="w-4 h-4" />
                       Analyze Paper
                       <ArrowRight className="w-4 h-4" />
                     </>
@@ -364,8 +363,8 @@ export default function HomePage() {
           {/* Trust badges */}
           <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 mt-6 animate-fade-up delay-300">
             {[
-              { icon: Shield, text: 'No account required' },
-              { icon: BarChart2, text: 'Powered by Gemini 1.5 Flash' },
+              { icon: Shield, text: 'Privacy focused' },
+              { icon: BarChart2, text: 'Instant structured data' },
               { icon: CheckCircle, text: 'Open source & free' },
             ].map(({ icon: Icon, text }) => (
               <span key={text} className="flex items-center gap-1.5 text-xs"
@@ -430,11 +429,11 @@ export default function HomePage() {
             <div className="max-w-2xl mx-auto space-y-4">
               {[
                 { step: '01', title: 'Submit your paper', desc: 'Paste text, upload a PDF, or provide an arXiv abstract URL.' },
-                { step: '02', title: 'AI analyzes the content', desc: 'Gemini reads the paper, identifies key ideas, equations, and section structure.' },
-                { step: '03', title: 'Explore visual explanations', desc: 'Browse interactive mind maps, concept chips, math translations, and learning cards.' },
+                { step: '02', title: 'Extraction & Processing', desc: 'System parses the paper to identify key sections, methodology, and logic.' },
+                { step: '03', title: 'Explore structured insights', desc: 'Browse interactive mind maps, concept chips, math translations, and learning cards.' },
               ].map(({ step, title, desc }) => (
                 <div key={step} className="glass-card p-5 flex items-start gap-5">
-                  <span className="shrink-0 font-black text-lg gradient-text leading-none mt-0.5">{step}</span>
+                  <span className="shrink-0 font-black text-lg text-[var(--accent-primary)] leading-none mt-0.5">{step}</span>
                   <div>
                     <h3 className="font-semibold mb-1" style={{ color: 'var(--text-primary)' }}>{title}</h3>
                     <p className="text-sm" style={{ color: 'var(--text-secondary)' }}>{desc}</p>
@@ -483,14 +482,13 @@ export default function HomePage() {
         <div className="container-app py-8">
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
             <div className="flex items-center gap-2">
-              <div className="w-6 h-6 rounded-md flex items-center justify-center"
-                style={{ background: 'linear-gradient(135deg,#6366f1,#8b5cf6)' }}>
-                <Sparkles className="w-3 h-3 text-white" />
+              <div className="w-6 h-6 rounded-md flex items-center justify-center bg-[var(--accent-primary)]">
+                <BookOpen className="w-3 h-3 text-white" />
               </div>
-              <span className="text-sm font-semibold gradient-text">PaperLens AI</span>
+              <span className="text-sm font-semibold text-[var(--text-primary)]">PaperLens</span>
             </div>
             <p className="text-xs text-center" style={{ color: 'var(--text-muted)' }}>
-              Built with Next.js 15, FastAPI & Google Gemini · Open source under MIT
+              Built with Next.js 15 & FastAPI · Open source under MIT
             </p>
             <div className="flex items-center gap-4">
               <a href="https://github.com" className="text-xs nav-link">GitHub</a>

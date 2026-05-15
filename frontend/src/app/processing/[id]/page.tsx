@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react'
 import { useRouter, useParams } from 'next/navigation'
 import {
-  CheckCircle2, Circle, Loader2, XCircle, Sparkles,
+  CheckCircle2, Circle, Loader2, XCircle, BookOpen,
   ArrowLeft, AlertCircle,
 } from 'lucide-react'
 import useSWR from 'swr'
@@ -101,11 +101,10 @@ export default function ProcessingPage() {
               <ArrowLeft className="w-4 h-4" /> Back
             </button>
             <div className="flex items-center gap-2">
-              <div className="w-7 h-7 rounded-lg flex items-center justify-center"
-                style={{ background: 'linear-gradient(135deg,#6366f1,#8b5cf6)' }}>
-                <Sparkles className="w-3.5 h-3.5 text-white" />
+              <div className="w-7 h-7 rounded-lg flex items-center justify-center bg-[var(--accent-primary)]">
+                <BookOpen className="w-3.5 h-3.5 text-white" />
               </div>
-              <span className="text-sm font-bold gradient-text">PaperLens AI</span>
+              <span className="text-sm font-bold text-[var(--text-primary)]">PaperLens</span>
             </div>
           </div>
         </div>
@@ -117,9 +116,8 @@ export default function ProcessingPage() {
 
           {/* Heading */}
           <div className="text-center mb-8">
-            <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl mb-5 animate-pulse-ring"
-              style={{ background: 'linear-gradient(135deg,#6366f1,#8b5cf6)', boxShadow: '0 0 40px rgba(99,102,241,0.4)' }}>
-              <Sparkles className="w-7 h-7 text-white" />
+            <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl mb-5 animate-pulse-ring bg-[var(--accent-primary)]">
+              <BookOpen className="w-7 h-7 text-white" />
             </div>
             <h1 className="text-xl font-bold mb-1" style={{ color: 'var(--text-primary)' }}>
               {status === 'completed' ? 'Analysis complete!' :

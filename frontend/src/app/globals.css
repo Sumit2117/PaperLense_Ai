@@ -9,9 +9,8 @@
   --bg-overlay:    #1a2030;
 
   /* Brand */
-  --brand-from:    #6366f1;   /* indigo-500 */
-  --brand-to:      #8b5cf6;   /* violet-500 */
-  --brand-glow:    rgba(99, 102, 241, 0.25);
+  --accent-primary:#6366f1;   /* indigo-500 */
+  --accent-soft:   rgba(99, 102, 241, 0.1);
 
   /* Text */
   --text-primary:  #f1f5f9;
@@ -42,7 +41,6 @@
   --shadow-sm:  0 1px 3px rgba(0,0,0,0.4), 0 1px 2px rgba(0,0,0,0.3);
   --shadow-md:  0 4px 16px rgba(0,0,0,0.5);
   --shadow-lg:  0 8px 32px rgba(0,0,0,0.6);
-  --shadow-glow:0 0 40px rgba(99,102,241,0.2), 0 0 80px rgba(139,92,246,0.1);
 }
 
 /* ─── Reset & Base ─────────────────────────────────────────── */
@@ -64,9 +62,7 @@ body {
 /* ─── Page Background ──────────────────────────────────────── */
 .page-bg {
   background:
-    radial-gradient(ellipse 70% 50% at 20% -10%,  rgba(99,102,241,0.12) 0%, transparent 60%),
-    radial-gradient(ellipse 50% 40% at 80% 110%,  rgba(139,92,246,0.08) 0%, transparent 55%),
-    radial-gradient(ellipse 40% 30% at 50%  50%,  rgba(16,185,129,0.03) 0%, transparent 50%),
+    radial-gradient(ellipse 60% 40% at 50% -10%,  rgba(99,102,241,0.08) 0%, transparent 80%),
     var(--bg-base);
 }
 
@@ -79,18 +75,15 @@ body {
 }
 
 .glass-card {
-  background: rgba(20, 24, 32, 0.85);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  background: rgba(20, 24, 32, 0.95);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-xl);
-  box-shadow: var(--shadow-md);
-  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.25s ease, transform 0.25s ease;
 }
 .glass-card:hover {
   border-color: var(--border-active);
-  box-shadow: var(--shadow-glow);
-  transform: translateY(-2px);
+  transform: translateY(-1px);
 }
 
 .surface {
@@ -104,18 +97,8 @@ body {
 }
 
 /* ─── Typography ───────────────────────────────────────────── */
-.gradient-text {
-  background: linear-gradient(135deg, #818cf8 0%, #a78bfa 50%, #c084fc 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-.gradient-text-warm {
-  background: linear-gradient(135deg, #fbbf24 0%, #f87171 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+.gradient-text, .gradient-text-warm {
+  color: var(--accent-primary);
 }
 
 /* ─── Buttons ──────────────────────────────────────────────── */
@@ -128,8 +111,8 @@ body {
   font-weight: 600;
   font-size: 0.9375rem;
   color: #fff;
-  background: linear-gradient(135deg, #6366f1, #8b5cf6);
-  box-shadow: 0 4px 20px rgba(99,102,241,0.35);
+  background: var(--accent-primary);
+  box-shadow: 0 4px 12px rgba(99,102,241,0.2);
   border: none;
   cursor: pointer;
   transition: all 0.2s ease;
@@ -137,8 +120,8 @@ body {
   user-select: none;
 }
 .btn-primary:hover:not(:disabled) {
-  background: linear-gradient(135deg, #4f52d9, #7c3aed);
-  box-shadow: 0 6px 28px rgba(99,102,241,0.5);
+  background: #4f46e5;
+  box-shadow: 0 4px 16px rgba(99,102,241,0.3);
   transform: translateY(-1px);
 }
 .btn-primary:active:not(:disabled) { transform: translateY(0); }

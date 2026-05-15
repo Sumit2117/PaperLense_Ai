@@ -195,21 +195,36 @@ def parse_llm_response(response_text: str) -> dict:
 
 async def analyze_with_gemini(text: str) -> dict:
     """Call Gemini API and return parsed JSON analysis."""
-    model = genai.GenerativeModel(
-        model_name="gemini-1.5-flash",
-        generation_config=genai.GenerationConfig(
-            temperature=0.3,
-            max_output_tokens=8192,
-        ),
-    )
+    try:
+        # Using the cutting-edge models available with your API key
+        model_to_use = "gemini-3.1-flash-lite"
+        model = genai.GenerativeModel(
+            model_name=model_to_use,
+            generation_config=genai.GenerationConfig(
+                temperature=0.3,
+                max_output_tokens=8192,
+            ),
+        )
 
-    prompt = ANALYSIS_PROMPT.format(paper_text=text[:12000])
+        prompt = ANALYSIS_PROMPT.format(paper_text=text[:12000])
 
-    logger.info("Calling Gemini API...")
-    response = model.generate_content(prompt)
-    logger.info("Gemini response received")
-
-    return parse_llm_response(response.text)
+        logger.info(f"Calling Gemini API with model: {model_to_use}")
+        response = model.generate_content(prompt)
+        
+        if not response.text:
+            logger.error("Gemini returned an empty response")
+            raise HTTPException(status_code=500, detail="Gemini returned an empty response")
+            
+        return parse_llm_response(response.text)
+    except Exception as e:
+        logger.error(f"Gemini API Error: {str(e)}")
+        if "404" in str(e) or "not found" in str(e).lower():
+            fallback_model = "gemini-2.5-flash"
+            logger.info(f"Retrying with fallback: {fallback_model}...")
+            model = genai.GenerativeModel(model_name=fallback_model)
+            response = model.generate_content(prompt)
+            return parse_llm_response(response.text)
+        raise e
 
 
 # ── Routes ───────────────────────────────────────────────────────────────────
@@ -259,6 +274,17 @@ async def process_paper(req: ProcessRequest):
         mind_map=analysis.get("mind_map", {"id": "root", "label": "Paper", "children": []}),
         learning_cards=analysis.get("learning_cards", []),
     )
+
+
+@app.on_event("startup")
+async def startup_event():
+    try:
+        logger.info("Listing available Gemini models...")
+        for m in genai.list_models():
+            if 'generateContent' in m.supported_generation_methods:
+                logger.info(f"Available Model: {m.name}")
+    except Exception as e:
+        logger.error(f"Failed to list models: {e}")
 
 
 if __name__ == "__main__":
